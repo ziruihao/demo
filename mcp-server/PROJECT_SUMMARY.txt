@@ -1,0 +1,129 @@
+═══════════════════════════════════════════════════════════════════════════════
+SIMPLE MCP SERVER - PROJECT SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT LOCATION: ~/mcp-server
+
+PROJECT STRUCTURE:
+├── src/
+│   ├── index.ts          - Express server entry point
+│   ├── mcpServer.ts      - MCP server with tool definitions
+│   └── mcpRouter.ts      - Express router for MCP endpoints
+├── package.json          - Project dependencies and scripts
+├── tsconfig.json         - TypeScript configuration
+└── node_modules/         - Installed dependencies
+
+═══════════════════════════════════════════════════════════════════════════════
+FEATURES
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Express.js HTTP server
+✓ MCP (Model Context Protocol) server integration
+✓ Session management with UUID-based session IDs
+✓ 5 built-in tools:
+  - echo: Echoes back input text
+  - add_numbers: Adds two numbers together
+  - get_time: Returns current date and time
+  - greet: Greets a user by name (with optional formal mode)
+  - random_number: Generates random numbers in a range
+
+✓ Health check endpoint
+✓ TypeScript support with strict mode
+✓ Zod schema validation
+
+═══════════════════════════════════════════════════════════════════════════════
+ENDPOINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+GET  /                    - Server info and available endpoints
+GET  /api/health          - Health check with server status
+POST /api/mcp             - MCP protocol endpoint (main interface)
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Install dependencies (already done):
+   npm install
+
+2. Start development server:
+   npm run dev
+
+3. The server will run on http://localhost:3000
+
+4. Test endpoints:
+   curl http://localhost:3000/
+   curl http://localhost:3000/api/health
+
+═══════════════════════════════════════════════════════════════════════════════
+AVAILABLE SCRIPTS
+═══════════════════════════════════════════════════════════════════════════════
+
+npm run dev      - Start development server with hot reload (tsx watch)
+npm run build    - Compile TypeScript to JavaScript
+npm start        - Run compiled JavaScript
+
+═══════════════════════════════════════════════════════════════════════════════
+DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════════════
+
+Production:
+- @modelcontextprotocol/sdk: ^1.0.0  - MCP protocol implementation
+- express: ^4.18.2                    - HTTP server framework
+- zod: ^3.22.4                        - Schema validation
+
+Development:
+- @types/express: ^4.17.21            - TypeScript types for Express
+- @types/node: ^20.10.6               - TypeScript types for Node.js
+- typescript: ^5.3.3                  - TypeScript compiler
+- tsx: ^4.7.0                         - TypeScript executor for Node.js
+
+═══════════════════════════════════════════════════════════════════════════════
+ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+index.ts (Entry Point)
+  └─> Creates Express app
+      └─> Mounts MCP router at /api
+          └─> mcpRouter.ts (Express Router)
+              └─> Handles POST /mcp requests
+                  └─> mcpServer.ts (MCP Server)
+                      └─> Registers 5 tools with Zod schemas
+
+Session Management:
+- Each client gets a unique session ID (UUID)
+- Sessions are stored in memory (Map)
+- Session ID is returned in response headers
+- Clients can reuse sessions by sending session ID in request headers
+
+═══════════════════════════════════════════════════════════════════════════════
+TOOL DEFINITIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. echo
+   Input: { message: string }
+   Output: "Echo: {message}"
+
+2. add_numbers
+   Input: { a: number, b: number }
+   Output: "{a} + {b} = {result}"
+
+3. get_time
+   Input: {} (no parameters)
+   Output: "Current time: {ISO timestamp}"
+
+4. greet
+   Input: { name: string, formal?: boolean }
+   Output: "Good day, {name}!" or "Hey {name}!"
+
+5. random_number
+   Input: { min?: number (default 0), max?: number (default 100) }
+   Output: "Random number between {min} and {max}: {random}"
+
+═══════════════════════════════════════════════════════════════════════════════
+ENVIRONMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+PORT: 3000 (default, can be overridden with PORT environment variable)
+
+═══════════════════════════════════════════════════════════════════════════════
